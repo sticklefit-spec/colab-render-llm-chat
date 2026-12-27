@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Colab Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <strong>Colab Chat</strong>
+            <span>Render prototype</span>
+          </div>
+        </div>
+        <button class="btn primary block" id="newChatBtn" type="button">New chat</button>
+        <nav class="history" id="historyList" aria-label="Conversation history"></nav>
+        <p class="sidebar-note">History stays in this browser.</p>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="icon-btn mobile-only" id="menuBtn" type="button" aria-label="Open conversations">☰</button>
+          <div class="status-wrap">
+            <span class="status-dot" id="statusDot" data-state="unknown"></span>
+            <span id="statusText">Checking backend…</span>
+          </div>
+          <label class="model-field">
+            <span>Model</span>
+            <select id="modelSelect"></select>
+          </label>
+          <button class="btn ghost" id="settingsBtn" type="button">Backend Settings</button>
+        </header>
+
+        <section class="messages" id="messages" aria-live="polite"></section>
+
+        <form class="composer" id="composer">
+          <label class="system-field">
+            <span>System prompt</span>
+            <textarea id="systemPrompt" rows="2" placeholder="Optional instructions for the model"></textarea>
+          </label>
+          <div class="composer-row">
+            <textarea
+              id="promptInput"
+              rows="1"
+              placeholder="Message the Colab model…"
+              required
+            ></textarea>
+            <button class="btn primary" id="sendBtn" type="submit">Send</button>
+            <button class="btn ghost hidden" id="stopBtn" type="button">Stop</button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <div class="overlay hidden" id="overlay"></div>
+
+    <aside class="drawer hidden" id="settingsDrawer" aria-labelledby="settingsTitle">
+      <div class="drawer-head">
+        <h2 id="settingsTitle">Backend Settings</h2>
+        <button class="icon-btn" id="closeSettingsBtn" type="button" aria-label="Close settings">×</button>
+      </div>
+
+      <form id="unlockForm" class="stack">
+        <p>Enter the Render <code>ADMIN_PASSWORD</code> to update the Colab tunnel without redeploying.</p>
+        <label>
+          Admin password
+          <input id="adminPassword" type="password" autocomplete="current-password" />
+        </label>
+        <button class="btn primary" type="submit">Unlock</button>
+        <p class="form-error hidden" id="unlockError"></p>
+      </form>
+
+      <form id="settingsForm" class="stack hidden">
+        <label>
+          Backend URL
+          <input id="backendUrl" type="url" placeholder="https://example.trycloudflare.com" />
+        </label>
+        <label>
+          Bearer token
+          <input id="backendApiKey" type="password" placeholder="Leave blank to keep the current token" />
+        </label>
+        <p class="hint" id="tokenHint">No token saved yet.</p>
+        <label>
+          Active model
+          <input id="defaultModel" type="text" placeholder="qwen2.5:7b" />
+        </label>
+        <div class="drawer-actions">
+          <button class="btn primary" type="submit">Save</button>
+          <button class="btn ghost" id="testBtn" type="button">Test Connection</button>
+          <button class="btn ghost" id="lockBtn" type="button">Lock</button>
+        </div>
+        <p class="form-status hidden" id="settingsStatus"></p>
+      </form>
+    </aside>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

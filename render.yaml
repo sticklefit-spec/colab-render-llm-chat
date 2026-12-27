@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: colab-render-llm-chat
+    runtime: node
+    plan: free
+    healthCheckPath: /healthz
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: DEFAULT_MODEL
+        value: qwen2.5:7b
+      - key: BACKEND_URL
+        sync: false
+      - key: BACKEND_API_KEY
+        sync: false
